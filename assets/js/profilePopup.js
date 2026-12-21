@@ -1,3 +1,16 @@
+/* ===== PER-PAGE PROFILE CONFIG =====
+   A page can set window.PROFILE_CONFIG before loading this script
+   to override any of these values (see /punam/index.html). */
+const _ppProfile = Object.assign(
+  {
+    firstName: "Umesh",
+    image: "assets/images/DP_UmeshSingh.jpg",
+    instagram: "https://www.instagram.com/umesh.kr.singh?igsh=bTdmbWtqOHZiMXJm",
+    whatsapp: "919708306322",
+  },
+  window.PROFILE_CONFIG || {},
+);
+
 /* ===== OPEN / CLOSE ===== */
 function profilePopupOpen() {
   document.getElementById("profilePopup").style.display = "block";
@@ -50,7 +63,7 @@ document.addEventListener("keydown", function (e) {
 const _ppPosts = [
   {
     type: "img",
-    src: "assets/images/DP_UmeshSingh.jpg",
+    src: _ppProfile.image,
     likes: "1.2K",
     caption: "Late night coding sessions 🌙 #dev",
   },
@@ -150,14 +163,14 @@ const _ppStories = [
     slides: [],
   },
   {
-    name: "Umesh",
+    name: _ppProfile.firstName,
     isOwner: true,
-    img: "assets/images/DP_UmeshSingh.jpg",
+    img: _ppProfile.image,
     slides: [
       {
         type: "img",
-        src: "assets/images/DP_UmeshSingh.jpg",
-        caption: "Hey there! 👋 I'm Umesh",
+        src: _ppProfile.image,
+        caption: `Hey there! 👋 I'm ${_ppProfile.firstName}`,
       },
       {
         type: "video",
@@ -818,24 +831,18 @@ function initStoriesDragScroll() {
 
 /* ===== FOLLOW TOGGLE ===== */
 function toggleFollow() {
-  window.open(
-    "https://www.instagram.com/umesh.kr.singh?igsh=bTdmbWtqOHZiMXJm",
-    "_blank",
-  );
+  window.open(_ppProfile.instagram, "_blank");
 }
 
 /* ===== MORE MENU (⋯ in header / ⌄ button) ===== */
 function profilePopupMoreMenu() {
-  window.open(
-    "https://www.instagram.com/umesh.kr.singh?igsh=bTdmbWtqOHZiMXJm",
-    "_blank",
-  );
+  window.open(_ppProfile.instagram, "_blank");
 }
 
 /* ===== WHATSAPP CHAT ===== */
 function openWhatsApp() {
-  const phone = "919708306322";
-  const text = encodeURIComponent("Hello Umesh 👋");
+  const phone = _ppProfile.whatsapp;
+  const text = encodeURIComponent(`Hello ${_ppProfile.firstName} 👋`);
   window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
 }
 
@@ -1010,7 +1017,7 @@ function openChat() {
 
   if (_ppChatHistory.length === 0) {
     const greeting =
-      "Hey 👋  I'm Umesh. Ask me anything — I usually reply within a minute.";
+      `Hey 👋  I'm ${_ppProfile.firstName}. Ask me anything — I usually reply within a minute.`;
     _chatRender(greeting, "in");
     _ppChatHistory.push({ role: "assistant", content: greeting });
   }
