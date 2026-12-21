@@ -11,6 +11,7 @@ const _ppProfile = Object.assign(
   window.PROFILE_CONFIG || {},
 );
 
+
 /* ===== OPEN / CLOSE ===== */
 function profilePopupOpen() {
   document.getElementById("profilePopup").style.display = "block";
